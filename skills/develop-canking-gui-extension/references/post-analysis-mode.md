@@ -56,10 +56,10 @@ nothing new. Read the data instead, addressed by the view's pane `id`:
 | Need | Use |
 | --- | --- |
 | Frames, paged | `getMessageDataBeforeTimestamp`, `getMessageDataAfterTimestamp`, `getFirstAndLatestTimestamp` from `ipc` |
-| Signals that can be plotted | `useAnalysisSignals(id)` hook, or `getLogFileSignals(id)` from `ipc` |
-| Time range of the files, for a time axis | `useAnalysisTimeRange(id)` hook, or `getLogFileTimeRange(id)` |
+| Signals that can be plotted | `useAnalysisSignals(id)` hook, or `getAnalysisSignals(id)` from `ipc` |
+| Time range of the files, for a time axis | `useAnalysisTimeRange(id)` hook, or `getAnalysisTimeRange(id)` |
 | Min/max envelopes over a range, for a plot | `useDataSessionSignalEnvelopes(id, signals, view, options)` hook |
-| Follow the Message Trace's "Go to time" | `onLogFileSeekToTime(id, listener)` from `ipc` |
+| Follow the Message Trace's "Go to time" | `onAnalysisSeekToTime(id, listener)` from `ipc` |
 | Know that the data was replaced | `useDataSession()`: read again when its `revision` changes. The hooks above do this themselves. |
 
 `useDataSessionSignalEnvelopes` also reads a paused, panned or zoomed window of a **live** measurement, from the
@@ -70,7 +70,7 @@ measurement is running, since the data can still grow.
 The hook returns `{ envelopes, status, progress }`. Show `status === 'loading'` and `progress` (0 to 1) for a slow read
 of a large file, and `status === 'error'` as an error rather than as an empty plot.
 
-Signals from log files carry a source: the channel the log file channel is mapped to (`ILogFileSignalInfo.sources`).
+Signals from log files carry a source: the channel the log file channel is mapped to (`IAnalysisSignalInfo.sources`).
 Pass it as `sourceId` when reading, since the same signal can come from several channels.
 
 ## Testing
@@ -80,7 +80,7 @@ The fake host answers all of this. In a component test:
 ```tsx
 fakeHost.reset({
   measurementSetup: { mode: MeasurementMode.MEASUREMENT_MODE_POST_ANALYSIS },
-  analysisSignals: [/* ILogFileSignalInfo */],
+  analysisSignals: [/* IAnalysisSignalInfo */],
   analysisTimeRange: { firstTimestampUs: 0, lastTimestampUs: 60_000_000 },
 });
 fakeHost.setDataSessionEnvelopeProvider(({ signals, startTimeUs, endTimeUs, width, reportProgress }) => [
