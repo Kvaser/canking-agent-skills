@@ -130,7 +130,8 @@ name, `getByRole('button', { name: ... })`, and screen readers announce the same
   and `output-channel`.
 
 **Respect post analysis mode.** From SDK 7.7, CanKing can read recorded log files instead of the bus, and nothing can
-be transmitted then. A view that sends frames disables its send controls when `useIsPostAnalysisMode()` is true. A view
+be transmitted then. Start and Stop read the log files, and CanKing is online meanwhile, so being online does not mean
+the bus is there. A view that sends frames disables its send controls when `useIsPostAnalysisMode()` is true. A view
 is only shown in post analysis mode when `package.json` lists `"postAnalysis"` in `canking.supportedModes`; such a view
 reads the log files with the analysis hooks and calls instead of the live ones. The develop skill's
 `post-analysis-mode.md` has the details.

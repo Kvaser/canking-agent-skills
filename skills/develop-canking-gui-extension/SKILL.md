@@ -215,8 +215,9 @@ is told when their CanKing is too old.
 
 **Make the view work in post analysis mode.** Needs SDK 7.7 or later. Add `"supportedModes": ["live", "postAnalysis"]`
 and `"minCanKingVersion"` to the `canking` section of `package.json`, disable any send controls with
-`useIsPostAnalysisMode`, and read the data with the analysis calls and hooks rather than the live ones. Cover it with a
-component test in post analysis mode against the fake host. See `references/post-analysis-mode.md`.
+`useIsPostAnalysisMode`, and read the data with the analysis calls and hooks rather than the live ones. The log files
+are read from Start to Stop, while CanKing reports online. Cover it with a component test in post analysis mode against
+the fake host. See `references/post-analysis-mode.md`.
 
 **Rename the extension.** The name CanKing displays is `canking.workspaceViewName` in `package.json`. The
 npm package `name` is separate and changing it affects the packed filename. Ask which one is meant if the
