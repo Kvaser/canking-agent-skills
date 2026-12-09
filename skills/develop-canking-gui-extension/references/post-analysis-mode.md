@@ -1,7 +1,7 @@
 # Post Analysis Mode in a CanKing GUI Extension
 
 CanKing's measurement reads its data either from the bus (**live mode**) or from recorded log files (**post analysis
-mode**). In post analysis mode the user sets up log analysis nodes, and Start runs their log files through the
+mode**). In post analysis mode the user sets up log reader nodes, and Start runs their log files through the
 measurement setup's data processors; the workspace views show the result. As in live mode, CanKing is online from Start
 to Stop, and the measurement setup cannot be changed meanwhile. Nothing can be transmitted: the send views are
 disabled.
