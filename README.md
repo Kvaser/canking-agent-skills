@@ -89,4 +89,4 @@ bash tools/sync-references.sh --from create    # or --from develop
 ```
 
 Run `bash tools/sync-references.sh` with no arguments to check. CI runs the same check on every pull
-request. See [CLAUDE.md](CLAUDE.md) for the rest of the repo conventions.
+request. See [AGENTS.md](AGENTS.md) for the rest of the repo conventions.
